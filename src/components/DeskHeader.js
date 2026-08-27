@@ -21,17 +21,17 @@ export function renderDeskHeader(containerEl, onOpenAuth) {
     <div class="rivet rivet-bl"></div>
     <div class="rivet rivet-br"></div>
 
-    <!-- Left: Brand Nameplate -->
-    <div class="flex items-center gap-3.5">
-      <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-amber-600 via-yellow-700 to-amber-950 border-2 border-yellow-300/60 flex items-center justify-center text-2xl shadow-[0_0_15px_rgba(245,158,11,0.4)] flex-shrink-0 cursor-pointer" id="btn-brand-home">
-        ⚙️
+    <!-- Left: Brand Nameplate with Pixel Logo -->
+    <div class="flex items-center gap-3.5 cursor-pointer group" id="btn-brand-home">
+      <div class="w-12 h-12 rounded-xl bg-slate-950 border-2 border-amber-400/80 overflow-hidden flex items-center justify-center shadow-[0_0_15px_rgba(245,158,11,0.5)] flex-shrink-0 group-hover:border-cyan-400 group-hover:shadow-[0_0_20px_rgba(6,182,212,0.6)] transition-all duration-300">
+        <img src="/logo.jpg" alt="WikiSuck Logo" class="w-full h-full object-cover pixelated" />
       </div>
       <div>
         <div class="flex items-center gap-2">
-          <h1 class="text-2xl sm:text-3xl font-black font-display tracking-wider grad-brass-text">WIKISUCK</h1>
-          <span class="badge-steampunk hidden sm:inline-flex">BETA 1.0</span>
+          <h1 class="text-2xl sm:text-3xl font-black font-display tracking-wider grad-brass-text glitch-text cursor-pointer" data-text="WIKISUCK">WIKISUCK</h1>
+          <span class="badge-steampunk hidden sm:inline-flex">ZERO-BLOAT</span>
         </div>
-        <p class="text-xs text-brass-light/80 font-sans">Zero Bloat &bull; Anti-Fandom Game Companion & Tinker Lab</p>
+        <p class="text-xs text-brass-light/80 font-sans group-hover:text-cyan-300 transition-colors">Neo-Steampunk Game Companion & Tinker Lab</p>
       </div>
     </div>
 

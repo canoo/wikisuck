@@ -9,7 +9,23 @@ import { isItemBookmarked, toggleBookmark } from '../engine/storage.js';
 export function renderToolChest(containerEl, onLaunchTool) {
   if (!containerEl) return;
 
+  let selectedFilter = 'all';
+
   const render = () => {
+    const filteredTools = selectedFilter === 'all' 
+      ? TOOLS 
+      : TOOLS.filter(t => (t.targetGames && t.targetGames.some(g => g.toLowerCase().includes(selectedFilter.toLowerCase()))) || t.game.toLowerCase().includes(selectedFilter.toLowerCase()));
+
+    const filters = [
+      { id: 'all', label: '⚡ All Tools' },
+      { id: 'catan', label: '🎲 Catan' },
+      { id: 'minecraft', label: '⛏️ Minecraft' },
+      { id: 'terraria', label: '🗡️ Terraria' },
+      { id: 'runescape', label: '⚔️ OSRS' },
+      { id: 'wow', label: '🛡️ WoW' },
+      { id: 'schedule 1', label: '🧪 Schedule 1' }
+    ];
+
     containerEl.innerHTML = `
       <!-- Tool Chest Subheader -->
       <div class="desk-panel p-4 sm:p-5 mb-6 flex flex-col md:flex-row items-center justify-between gap-4">
@@ -22,10 +38,20 @@ export function renderToolChest(containerEl, onLaunchTool) {
         </div>
       </div>
 
+      <!-- Quick Filter Bar -->
+      <div class="flex items-center gap-2 overflow-x-auto pb-2 mb-6 scrollbar-none">
+        ${filters.map(f => `
+          <button class="filter-pill px-3.5 py-1.5 rounded-lg text-xs font-mono font-bold transition-all whitespace-nowrap cursor-pointer border ${selectedFilter === f.id ? 'bg-amber-500/20 text-amber-300 border-amber-400 shadow-[0_0_10px_rgba(245,158,11,0.3)]' : 'bg-slate-900/80 text-slate-400 border-slate-800 hover:border-amber-500/40 hover:text-slate-200'}" data-filter="${f.id}">
+            ${f.label}
+          </button>
+        `).join('')}
+      </div>
+
       <!-- Tools Grid -->
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
-        ${TOOLS.map(tool => {
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6" id="tools-grid">
+        ${filteredTools.map(tool => {
           const bookmarked = isItemBookmarked(tool.id);
+          const targetTags = tool.targetGames || [tool.game];
           return `
             <div class="tool-workbench-card" data-tool-id="${tool.id}">
               <div>
@@ -43,6 +69,11 @@ export function renderToolChest(containerEl, onLaunchTool) {
                   <button class="text-base text-slate-400 hover:text-amber-300 transition-colors btn-bookmark" data-tool-id="${tool.id}" title="${bookmarked ? 'Remove Bookmark' : 'Bookmark Tool'}">
                     ${bookmarked ? '★' : '☆'}
                   </button>
+                </div>
+
+                <!-- Target Game Tags -->
+                <div class="flex items-center gap-1.5 flex-wrap mb-3">
+                  ${targetTags.map(tag => `<span class="text-[10px] font-mono px-2 py-0.5 rounded bg-slate-950 border border-amber-500/20 text-amber-200/90">${tag}</span>`).join('')}
                 </div>
 
                 <!-- Description -->
@@ -63,6 +94,16 @@ export function renderToolChest(containerEl, onLaunchTool) {
         }).join('')}
       </div>
     `;
+
+    // Bind Filter Buttons
+    const filterBtns = containerEl.querySelectorAll('.filter-pill');
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        audio.play('click');
+        selectedFilter = btn.getAttribute('data-filter');
+        render();
+      });
+    });
 
     // Bind Launch Buttons
     const launchBtns = containerEl.querySelectorAll('.btn-launch-tool');

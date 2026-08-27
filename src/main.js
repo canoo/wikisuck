@@ -19,7 +19,7 @@ import { renderRaidTachometer } from './components/tools/RaidTachometer.js';
 import { renderDropCalculator } from './components/tools/DropCalculator.js';
 import { renderToolSandboxModal } from './components/tools/ToolSandboxModal.js';
 
-import { initAmbientParticles, animateTabTransition } from './engine/animations.js';
+import { initAmbientParticles, animateTabTransition, animateToastEntrance, initNixiePulse, triggerGlitchBurst } from './engine/animations.js';
 import { getSavedTheme, saveTheme } from './engine/storage.js';
 import { subscribeAuthState } from './engine/firebase.js';
 import { audio } from './engine/audio.js';
@@ -45,6 +45,7 @@ export function showToast(message, type = 'info') {
   `;
 
   container.appendChild(toast);
+  animateToastEntrance(toast);
 
   setTimeout(() => {
     toast.style.transition = 'all 0.3s ease';
@@ -172,6 +173,9 @@ function init() {
   renderNav();
   renderActiveViewContent();
 
+  // Initialize GSAP Nixie Pulse
+  initNixiePulse('nixie-clock');
+
   // Subscribe to Firebase Auth
   subscribeAuthState((user) => {
     state.currentUser = user;
@@ -183,6 +187,7 @@ function init() {
   if (homeBtn) {
     homeBtn.onclick = () => {
       audio.play('click');
+      triggerGlitchBurst(homeBtn);
       switchTab('codex');
     };
   }

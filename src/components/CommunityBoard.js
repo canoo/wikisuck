@@ -92,6 +92,69 @@ export function renderCommunityBoard(containerEl, onOpenSubmitModal, showToast) 
           `;
         }).join('')}
       </div>
+
+      <!-- Anti-Fandom & Independent Wiki Alliance FAQ -->
+      <div class="mt-10 desk-panel p-6 sm:p-8 space-y-6">
+        <div class="flex items-center gap-3 border-b border-amber-500/20 pb-4">
+          <span class="text-3xl">🛡️</span>
+          <div>
+            <h3 class="text-xl sm:text-2xl font-display font-bold grad-brass-text">The Anti-Fandom Manifesto & Indie Wiki Alliance</h3>
+            <p class="text-xs sm:text-sm text-brass-light/80">Why WikiSuck exists and how we support community-owned wikis.</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <!-- FAQ 1: The Name & Stance -->
+          <div class="bg-slate-950/60 p-5 rounded-xl border border-slate-800 space-y-2">
+            <h4 class="font-display font-bold text-amber-200 text-sm flex items-center gap-2">
+              <span>⚔️</span>
+              <span>Why the name "WikiSuck"? Do you hate all wikis?</span>
+            </h4>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              Not at all! We <strong>love</strong> great independent wikis (like the official <a href="https://minecraft.wiki" target="_blank" class="text-cyan-300 underline">Minecraft Wiki</a>, <a href="https://oldschool.runescape.wiki" target="_blank" class="text-cyan-300 underline">OSRS Wiki</a>, and <a href="https://terraria.wiki.gg" target="_blank" class="text-cyan-300 underline">Terraria Wiki.gg</a>). What sucks is the <strong>corporate Fandom monopoly</strong>—cluttered with intrusive auto-playing video ads, popups, and slow text walls.
+            </p>
+          </div>
+
+          <!-- FAQ 2: What WikiSuck Builds -->
+          <div class="bg-slate-950/60 p-5 rounded-xl border border-slate-800 space-y-2">
+            <h4 class="font-display font-bold text-cyan-200 text-sm flex items-center gap-2">
+              <span>🧪</span>
+              <span>How does WikiSuck help?</span>
+            </h4>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              Rather than duplicating thousands of text pages, WikiSuck focuses on <strong>interactive gaming companions, drop chance simulators, turn timers, recipe solvers, and live tools</strong> that enhance your gameplay with zero ads and instant load speeds.
+            </p>
+          </div>
+        </div>
+
+        <!-- Recommended Anti-Fandom Tools -->
+        <div class="bg-gradient-to-r from-amber-950/40 via-slate-900 to-cyan-950/40 p-5 rounded-xl border border-amber-500/30 space-y-3">
+          <div class="flex items-center justify-between flex-wrap gap-2">
+            <h4 class="font-display font-bold text-amber-100 text-sm flex items-center gap-2">
+              <span>🚀</span>
+              <span>Recommended Weapons Against Bloatware Wikis</span>
+            </h4>
+            <span class="text-[11px] font-mono text-amber-400">Must-Have Browser Addons</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
+            <div class="p-3 bg-slate-950/80 rounded-lg border border-slate-800">
+              <strong class="text-xs text-cyan-300 block mb-1">Indie Wiki Buddy</strong>
+              <p class="text-[11px] text-slate-300 mb-2">Automatically redirects search results & Fandom links to official independent game wikis.</p>
+              <a href="https://getindiewiki.com/" target="_blank" rel="noopener noreferrer" class="text-[11px] font-mono text-amber-300 hover:underline">getindiewiki.com &rarr;</a>
+            </div>
+            <div class="p-3 bg-slate-950/80 rounded-lg border border-slate-800">
+              <strong class="text-xs text-amber-300 block mb-1">Redirector (Extension)</strong>
+              <p class="text-[11px] text-slate-300 mb-2">Create custom auto-redirect rules from outdated Fandom domains to modern community wikis.</p>
+              <span class="text-[11px] font-mono text-slate-400">Available on Chrome & Firefox</span>
+            </div>
+            <div class="p-3 bg-slate-950/80 rounded-lg border border-slate-800">
+              <strong class="text-xs text-emerald-300 block mb-1">BreezeWiki</strong>
+              <p class="text-[11px] text-slate-300 mb-2">Ad-free, lightweight front-end for Fandom when no independent wiki alternative exists yet.</p>
+              <a href="https://breezewiki.com/" target="_blank" rel="noopener noreferrer" class="text-[11px] font-mono text-emerald-300 hover:underline">breezewiki.com &rarr;</a>
+            </div>
+          </div>
+        </div>
+      </div>
     `;
 
     // Bind Upvote Buttons (Simple Upvote-Only logic)

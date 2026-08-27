@@ -82,6 +82,45 @@ export function animateModalOpen(modalChassisEl) {
 }
 
 /**
+ * Animate Toast Notifications with GSAP
+ */
+export function animateToastEntrance(toastEl) {
+  if (!toastEl) return;
+  gsap.fromTo(
+    toastEl,
+    { opacity: 0, x: 80, scale: 0.9 },
+    { opacity: 1, x: 0, scale: 1, duration: 0.35, ease: 'back.out(1.7)' }
+  );
+}
+
+/**
+ * Animate Nixie Clock Display subtle pulsing glow
+ */
+export function initNixiePulse(elementId = 'nixie-clock') {
+  const el = document.getElementById(elementId);
+  if (!el) return;
+  gsap.to(el, {
+    boxShadow: '0 0 22px rgba(255, 153, 0, 0.45), inset 0 0 18px rgba(255, 153, 0, 0.35)',
+    repeat: -1,
+    yoyo: true,
+    duration: 1.8,
+    ease: 'sine.inOut'
+  });
+}
+
+/**
+ * Trigger GSAP Glitch Burst on element
+ */
+export function triggerGlitchBurst(element) {
+  if (!element) return;
+  const tl = gsap.timeline();
+  tl.to(element, { x: -3, skewX: -2, duration: 0.05 })
+    .to(element, { x: 4, skewX: 3, duration: 0.05 })
+    .to(element, { x: -2, skewX: 0, duration: 0.05 })
+    .to(element, { x: 0, duration: 0.05 });
+}
+
+/**
  * Ambient Particle Steam & Tinker Dust Canvas System
  */
 export function initAmbientParticles(canvasId = 'ambient-canvas') {
