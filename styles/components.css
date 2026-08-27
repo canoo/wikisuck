@@ -1,0 +1,139 @@
+/* ==========================================================================
+   WikiSuck - Interactive Components, Dialogs, Modals, Inputs & Upvotes
+   ========================================================================== */
+
+/* Search Inputs */
+.steampunk-input {
+  background: rgba(10, 12, 17, 0.9);
+  border: 1px solid var(--border-brass);
+  color: #fffbeb;
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  padding: 10px 16px;
+  border-radius: 8px;
+  outline: none;
+  transition: all 0.2s ease;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.6);
+  width: 100%;
+}
+.steampunk-input:focus {
+  border-color: var(--brass-primary);
+  box-shadow: 0 0 12px rgba(234, 179, 8, 0.25), inset 0 2px 4px rgba(0, 0, 0, 0.6);
+}
+.steampunk-input::placeholder {
+  color: #64748b;
+}
+
+/* Modal Overlay & Card */
+.modal-backdrop {
+  background: rgba(4, 5, 8, 0.85);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+.modal-chassis {
+  background: linear-gradient(180deg, #1e2430 0%, #12151d 100%);
+  border: 2px solid var(--brass-medium);
+  box-shadow: 
+    0 25px 50px -12px rgba(0, 0, 0, 0.95),
+    0 0 30px rgba(234, 179, 8, 0.2),
+    inset 0 1px 0 rgba(254, 240, 138, 0.3);
+  border-radius: 16px;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+/* Upvote Pill Button */
+.btn-upvote {
+  background: rgba(15, 23, 42, 0.8);
+  border: 1px solid rgba(234, 179, 8, 0.3);
+  color: var(--parchment-dim);
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.btn-upvote:hover {
+  background: rgba(234, 179, 8, 0.15);
+  border-color: var(--brass-primary);
+  color: #fef08a;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(234, 179, 8, 0.25);
+}
+.btn-upvote.upvoted {
+  background: linear-gradient(135deg, #d97706 0%, #b45309 100%);
+  border-color: var(--brass-light);
+  color: #ffffff;
+  box-shadow: 0 0 12px rgba(245, 158, 11, 0.4);
+}
+.btn-upvote.upvoted svg {
+  fill: currentColor;
+  transform: scale(1.15);
+}
+
+/* Tool Workbench Card */
+.tool-workbench-card {
+  background: linear-gradient(160deg, #1b212e 0%, #10141d 100%);
+  border: 1px solid var(--border-brass);
+  border-radius: 12px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.tool-workbench-card:hover {
+  border-color: var(--brass-primary);
+  transform: translateY(-3px);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.7), 0 0 16px rgba(234, 179, 8, 0.15);
+}
+
+/* Toast Notifications */
+.steampunk-toast {
+  background: linear-gradient(180deg, #1e2533 0%, #11151e 100%);
+  border: 1px solid var(--brass-medium);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.8), 0 0 15px rgba(234, 179, 8, 0.2);
+  border-radius: 10px;
+  padding: 12px 16px;
+  color: #fffbeb;
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  pointer-events: auto;
+  animation: toastSlideIn 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes toastSlideIn {
+  from {
+    transform: translateX(100%) scale(0.9);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0) scale(1);
+    opacity: 1;
+  }
+}
+
+/* Embedded Sandbox Frame */
+.sandbox-frame-wrapper {
+  width: 100%;
+  height: 75vh;
+  border: 2px solid var(--brass-medium);
+  border-radius: 12px;
+  background: #000;
+  overflow: hidden;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.9), 0 0 20px rgba(234, 179, 8, 0.2);
+}
+.sandbox-frame-wrapper iframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+}

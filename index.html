@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="steampunk" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>WikiSuck - The Anti-Fandom Neo-Steampunk Game Companion Hub</title>
+  <meta name="description" content="Zero bloat. Zero ad monopolies. The interactive gaming companion and tinker workshop for Catan, Minecraft, Terraria, RuneScape, WoW, Schedule 1, and more." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='45' fill='%23b45309' stroke='%23f59e0b' stroke-width='6'/><path d='M50 20 L58 38 L78 38 L62 50 L68 70 L50 58 L32 70 L38 50 L22 38 L42 38 Z' fill='%23fbbf24'/><circle cx='50' cy='50' r='12' fill='%231e293b' stroke='%2306b6d4' stroke-width='3'/></svg>" />
+  
+  <!-- Modern Typography from Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@500;700;800&family=JetBrains+Mono:wght@400;500;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Core Stylesheets -->
+  <link rel="stylesheet" href="/styles/main.css" />
+  <link rel="stylesheet" href="/styles/desk.css" />
+  <link rel="stylesheet" href="/styles/components.css" />
+  <link rel="stylesheet" href="/styles/themes.css" />
+</head>
+<body class="bg-desk-base text-parchment antialiased select-none min-h-screen flex flex-col overflow-x-hidden">
+  <!-- Steam & Ambient Particles Canvas Layer -->
+  <canvas id="ambient-canvas" class="fixed inset-0 pointer-events-none z-0 opacity-40"></canvas>
+
+  <!-- Main Tinker Desk Container -->
+  <div id="desk-wrapper" class="relative z-10 flex flex-col min-h-screen max-w-[1600px] w-full mx-auto px-3 sm:px-6 lg:px-8 py-4 sm:py-6">
+    
+    <!-- Desk Top Bar / Header Component -->
+    <header id="desk-header" class="mb-6"></header>
+
+    <!-- Main Mechanical Workstation Navigation -->
+    <nav id="desk-nav" class="mb-6"></nav>
+
+    <!-- Dynamic Workstation Content Viewport -->
+    <main id="desk-viewport" class="flex-1 w-full relative">
+      <!-- Section Containers populated via JS -->
+      <section id="view-codex" class="workstation-view active"></section>
+      <section id="view-toolchest" class="workstation-view hidden"></section>
+      <section id="view-community" class="workstation-view hidden"></section>
+      <section id="view-guild" class="workstation-view hidden"></section>
+    </main>
+
+    <!-- Desk Footer with status indicator & github link -->
+    <footer id="desk-footer" class="mt-12 pt-6 border-t border-brass-dark/40 flex flex-col sm:flex-row items-center justify-between text-xs text-brass-light/70 gap-4">
+      <div class="flex items-center gap-2">
+        <span class="inline-block w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse shadow-[0_0_8px_#10b981]"></span>
+        <span>WikiSuck Core v1.0.0 &bull; Anti-Bloat Protocol Active</span>
+      </div>
+      <div class="flex items-center gap-6">
+        <a href="https://github.com/canoo/wikisuck" target="_blank" rel="noopener noreferrer" class="hover:text-amber-300 transition-colors flex items-center gap-1.5 font-mono">
+          <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+          <span>GitHub: canoo/wikisuck</span>
+        </a>
+        <span>Open-Source Tinker Lab &bull; Free Devs Welcome</span>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Global Modal Mount Container for Companions, Cheatsheets, Auth -->
+  <div id="modal-container" class="fixed inset-0 z-50 pointer-events-none flex items-center justify-center p-3 sm:p-6 transition-all duration-300"></div>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="fixed top-6 right-4 sm:right-6 z-[60] flex flex-col gap-2.5 pointer-events-none max-w-sm w-full"></div>
+
+  <!-- Application Main Entry Script -->
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

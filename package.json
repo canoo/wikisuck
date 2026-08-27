@@ -1,0 +1,33 @@
+{
+  "name": "wikisuck",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "WikiSuck - The Neo-Steampunk Anti-Fandom Gaming Companion & Tinker Workshop Hub",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "firebase": "^11.4.0",
+    "gsap": "^3.12.5"
+  },
+  "devDependencies": {
+    "vite": "^6.2.0"
+  },
+  "keywords": [
+    "wikisuck",
+    "gaming-companion",
+    "steampunk",
+    "zero-bloat-wiki",
+    "catan",
+    "minecraft",
+    "terraria",
+    "runescape",
+    "wow",
+    "schedule-1"
+  ],
+  "author": "canoo & WikiSuck Community",
+  "license": "MIT"
+}

@@ -1,0 +1,90 @@
+/* ==========================================================================
+   WikiSuck - Atmosphere Themes (Brass, Cyber-Alchemist, Arcane, Terminal)
+   ========================================================================== */
+
+/* 1. Cyber-Alchemist Theme (Deep slate, cyan plasma glow, neon schematics) */
+[data-theme="cyber"] {
+  --bg-desk-base: #050b14;
+  --bg-desk-surface: #0a1424;
+  --bg-desk-card: #0f1d33;
+  --bg-desk-inner: #070e1a;
+
+  --brass-light: #67e8f9;
+  --brass-primary: #06b6d4;
+  --brass-medium: #0891b2;
+  --brass-dark: #0e7490;
+  --brass-burnished: #155e75;
+
+  --copper-glow: #38bdf8;
+  --copper-dark: #0369a1;
+
+  --nixie-amber: #22d3ee;
+  --nixie-glow: rgba(34, 211, 238, 0.5);
+  --nixie-dim: #083344;
+
+  --parchment: #cffafe;
+  --parchment-dim: #93c5fd;
+
+  --border-brass: rgba(6, 182, 212, 0.35);
+  --border-brass-bright: rgba(103, 232, 249, 0.7);
+
+  --shadow-brass: 0 10px 30px -5px rgba(0, 0, 0, 0.8), 0 0 15px rgba(6, 182, 212, 0.2);
+}
+
+/* 2. Arcane Grimoire Theme (Velvet plum, antique gold filigree, parchment) */
+[data-theme="arcane"] {
+  --bg-desk-base: #0f0714;
+  --bg-desk-surface: #190e22;
+  --bg-desk-card: #251433;
+  --bg-desk-inner: #130a1c;
+
+  --brass-light: #fef08a;
+  --brass-primary: #c084fc;
+  --brass-medium: #9333ea;
+  --brass-dark: #6b21a8;
+  --brass-burnished: #3b0764;
+
+  --copper-glow: #e879f9;
+  --copper-dark: #a21caf;
+
+  --nixie-amber: #f0abfc;
+  --nixie-glow: rgba(240, 171, 252, 0.45);
+  --nixie-dim: #4a044e;
+
+  --parchment: #fae8ff;
+  --parchment-dim: #d8b4fe;
+
+  --border-brass: rgba(192, 132, 252, 0.35);
+  --border-brass-bright: rgba(232, 121, 249, 0.7);
+
+  --shadow-brass: 0 10px 30px -5px rgba(0, 0, 0, 0.8), 0 0 15px rgba(168, 85, 247, 0.2);
+}
+
+/* 3. Nixie Terminal Theme (Retro amber CRT, monochrome phosphor) */
+[data-theme="terminal"] {
+  --bg-desk-base: #030302;
+  --bg-desk-surface: #0a0a07;
+  --bg-desk-card: #14140e;
+  --bg-desk-inner: #080805;
+
+  --brass-light: #fbbf24;
+  --brass-primary: #f59e0b;
+  --brass-medium: #d97706;
+  --brass-dark: #78350f;
+  --brass-burnished: #451a03;
+
+  --copper-glow: #f97316;
+  --copper-dark: #9a3412;
+
+  --nixie-amber: #f59e0b;
+  --nixie-glow: rgba(245, 158, 11, 0.6);
+  --nixie-dim: #291807;
+
+  --parchment: #fef3c7;
+  --parchment-dim: #fde68a;
+
+  --border-brass: rgba(245, 158, 11, 0.4);
+  --border-brass-bright: rgba(251, 191, 36, 0.8);
+
+  --shadow-brass: 0 10px 30px -5px rgba(0, 0, 0, 0.9), 0 0 20px rgba(245, 158, 11, 0.25);
+}

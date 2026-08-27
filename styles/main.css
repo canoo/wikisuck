@@ -1,0 +1,126 @@
+/* ==========================================================================
+   WikiSuck - Neo-Steampunk Tinker Workshop Core Stylesheet
+   ========================================================================== */
+
+:root {
+  /* Default: Brass & Steam Theme */
+  --bg-desk-base: #0c0d11;
+  --bg-desk-surface: #14171f;
+  --bg-desk-card: #1c212c;
+  --bg-desk-inner: #10131a;
+  
+  --brass-light: #fef08a;
+  --brass-primary: #eab308;
+  --brass-medium: #ca8a04;
+  --brass-dark: #854d0e;
+  --brass-burnished: #451a03;
+
+  --copper-glow: #f97316;
+  --copper-dark: #9a3412;
+  
+  --nixie-amber: #ff9900;
+  --nixie-glow: rgba(255, 153, 0, 0.45);
+  --nixie-dim: #3d1c00;
+
+  --plasma-cyan: #06b6d4;
+  --plasma-cyan-glow: rgba(6, 182, 212, 0.35);
+
+  --parchment: #fde68a;
+  --parchment-dim: #d4c39c;
+  --text-muted: #94a3b8;
+  
+  --border-brass: rgba(234, 179, 8, 0.3);
+  --border-brass-bright: rgba(254, 240, 138, 0.6);
+  --border-dark: rgba(255, 255, 255, 0.08);
+
+  --font-serif: 'Cinzel', serif;
+  --font-display: 'Cinzel Decorative', serif;
+  --font-sans: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  --shadow-brass: 0 10px 30px -5px rgba(0, 0, 0, 0.7), 0 0 15px rgba(234, 179, 8, 0.15);
+  --shadow-nixie: 0 0 12px var(--nixie-glow);
+  --shadow-inset-metal: inset 0 2px 4px rgba(255, 255, 255, 0.1), inset 0 -2px 4px rgba(0, 0, 0, 0.6);
+}
+
+/* CSS Reset & Defaults */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-family: var(--font-sans);
+  background-color: var(--bg-desk-base);
+  color: var(--parchment);
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  min-height: 100vh;
+  position: relative;
+  overflow-x: hidden;
+  background: 
+    radial-gradient(circle at 50% 0%, rgba(234, 179, 8, 0.08) 0%, transparent 60%),
+    radial-gradient(circle at 10% 30%, rgba(249, 115, 22, 0.05) 0%, transparent 40%),
+    radial-gradient(circle at 90% 70%, rgba(6, 182, 212, 0.04) 0%, transparent 50%),
+    var(--bg-desk-base);
+}
+
+/* Custom Scrollbars - Steampunk Brass Channels */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #0d1017;
+  border-left: 1px solid var(--brass-dark);
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, var(--brass-medium), var(--brass-dark));
+  border-radius: 4px;
+  border: 1px solid var(--brass-light);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--brass-primary);
+}
+
+/* Typography Helpers */
+.font-display { font-family: var(--font-display); }
+.font-serif { font-family: var(--font-serif); }
+.font-sans { font-family: var(--font-sans); }
+.font-mono { font-family: var(--font-mono); }
+
+/* Metallic Gradients */
+.grad-brass-text {
+  background: linear-gradient(135deg, #fffbeb 0%, #fde047 30%, #eab308 60%, #a16207 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.grad-copper-text {
+  background: linear-gradient(135deg, #ffedd5 0%, #fb923c 40%, #ea580c 70%, #9a3412 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.grad-plasma-text {
+  background: linear-gradient(135deg, #ecfeff 0%, #67e8f9 40%, #06b6d4 70%, #0e7490 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Workstation Views Visibility */
+.workstation-view {
+  transition: opacity 0.3s cubic-bezier(0.16, 1, 0.3, 1), transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.workstation-view.active {
+  display: block;
+  opacity: 1;
+  transform: translateY(0);
+}
+.workstation-view.hidden {
+  display: none !important;
+  opacity: 0;
+  transform: translateY(12px);
+}
